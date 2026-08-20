@@ -10,7 +10,12 @@ import { runQuery, runMutation } from './apiClient';
 // listAll() meant downloading everyone's biometric templates on every
 // page that just needs names/roles. Excluding it here noticeably shrinks
 // that payload without touching anything that actually reads it.
-const PROFILE_LIST_COLUMNS = 'id, name, role, initials, vacation_days, sick_days, avatar_url, work_mode, source, email, department, position, job_desk, contract_start_date, contract_end_date, loa_file_path, is_team_lead';
+// 🟩 department_id added alongside the existing free-text `department` --
+// see migrations/20260821_add_org_structure.sql. Both stay in sync via DB
+// triggers; department (text) is kept for every existing reader, department_id
+// is the FK future modules (Wiki spaces, RBAC department-scoped grants,
+// department-scoped search/files) should use going forward.
+const PROFILE_LIST_COLUMNS = 'id, name, role, initials, vacation_days, sick_days, avatar_url, work_mode, source, email, department, department_id, position, job_desk, contract_start_date, contract_end_date, loa_file_path, is_team_lead';
 
 export const profilesRepository = {
     // 🟩 SECURITY: label includes userId -- runQuery's in-flight dedup keys
